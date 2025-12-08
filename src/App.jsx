@@ -19,7 +19,6 @@ import {
   Send,
   GraduationCap 
 } from 'lucide-react';
-import { DottedSurface } from './components/DottedSurface';
 
 // --- Data & Translations ---
 const DATA = {
@@ -561,16 +560,11 @@ export default function Portfolio() {
 
       {/* Hero Section */}
       <header className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden print-bg-white">
-        {/* Dotted Surface Animation - Hidden on Print */}
-        <div className="print-hidden">
-          <DottedSurface />
-        </div>
-        
         {/* Abstract Background - Hidden on Print */}
-        <div className="print-hidden absolute top-1/4 left-1/4 w-96 h-96 bg-amber-600/10 rounded-full blur-[100px] animate-pulse z-0"></div>
-        <div className="print-hidden absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] z-0"></div>
+        <div className="print-hidden absolute top-1/4 left-1/4 w-96 h-96 bg-amber-600/10 rounded-full blur-[100px] animate-pulse"></div>
+        <div className="print-hidden absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px]"></div>
 
-        <div className="container mx-auto px-6 relative z-20 text-center md:text-left md:flex items-center justify-between">
+        <div className="container mx-auto px-6 relative z-10 text-center md:text-left md:flex items-center justify-between">
           <div className="md:w-3/5 space-y-8 animate-fade-in-up">
             <div className="inline-block px-4 py-1 border border-amber-500/30 rounded-full bg-amber-500/5 text-amber-500 text-sm tracking-widest uppercase mb-4 print:border-black print:text-black">
               {t.hero.relocation}
