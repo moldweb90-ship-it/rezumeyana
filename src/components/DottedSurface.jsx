@@ -12,9 +12,9 @@ export function DottedSurface({ className = '' }) {
     const AMOUNTX = 40;
     const AMOUNTY = 60;
 
-    // Scene setup with dark theme colors
+    // Scene setup - using white fog for dark theme
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0a0a0a, 2000, 10000); // Dark background color
+    scene.fog = new THREE.Fog(0xffffff, 2000, 10000);
 
     const camera = new THREE.PerspectiveCamera(
       60,
@@ -30,7 +30,7 @@ export function DottedSurface({ className = '' }) {
     });
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x0a0a0a, 0); // Transparent with dark background
+    renderer.setClearColor(scene.fog.color, 0);
 
     containerRef.current.appendChild(renderer.domElement);
 
@@ -41,6 +41,10 @@ export function DottedSurface({ className = '' }) {
     // Create geometry for all particles
     const geometry = new THREE.BufferGeometry();
 
+    // Using dark theme colors (white/light gray points) - brighter for visibility
+    const isDark = true; // Always dark theme for this project
+    const pointColor = isDark ? [255, 255, 255] : [0, 0, 0]; // Pure white for better visibility
+
     for (let ix = 0; ix < AMOUNTX; ix++) {
       for (let iy = 0; iy < AMOUNTY; iy++) {
         const x = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
@@ -48,20 +52,7 @@ export function DottedSurface({ className = '' }) {
         const z = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
 
         positions.push(x, y, z);
-        
-        // Amber/gold colors for dark theme (RGB values for amber-500)
-        // Using amber tones: rgb(245, 158, 11) - amber-500
-        const amberR = 245;
-        const amberG = 158;
-        const amberB = 11;
-        
-        // Vary color slightly for depth (subtle variation)
-        const variation = (Math.random() - 0.5) * 0.2;
-        colors.push(
-          Math.min(1, Math.max(0, amberR / 255 + variation)),
-          Math.min(1, Math.max(0, amberG / 255 + variation)),
-          Math.min(1, Math.max(0, amberB / 255 + variation))
-        );
+        colors.push(pointColor[0] / 255, pointColor[1] / 255, pointColor[2] / 255);
       }
     }
 
@@ -71,12 +62,12 @@ export function DottedSurface({ className = '' }) {
     );
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
-    // Create material with amber colors
+    // Create material - enhanced visibility
     const material = new THREE.PointsMaterial({
-      size: 5,
+      size: 10,
       vertexColors: true,
       transparent: true,
-      opacity: 0.3, // Subtle opacity to match design
+      opacity: 0.9,
       sizeAttenuation: true,
     });
 
@@ -93,7 +84,7 @@ export function DottedSurface({ className = '' }) {
       camera,
       renderer,
       particles: [points],
-      animationId: null, // Will be updated in animate
+      animationId: null,
       count,
     };
 
@@ -101,7 +92,7 @@ export function DottedSurface({ className = '' }) {
     const animate = () => {
       animationIdRef.current = requestAnimationFrame(animate);
 
-      // Update the stored animationId on every frame to keep it current
+      // Update the stored animationId on every frame
       if (sceneRef.current) {
         sceneRef.current.animationId = animationIdRef.current;
       }
@@ -145,7 +136,7 @@ export function DottedSurface({ className = '' }) {
     return () => {
       window.removeEventListener('resize', handleResize);
 
-      // Cancel the most recent animation frame using the ref
+      // Cancel the most recent animation frame
       if (animationIdRef.current !== null) {
         cancelAnimationFrame(animationIdRef.current);
       }
@@ -186,7 +177,7 @@ export function DottedSurface({ className = '' }) {
   return (
     <div
       ref={containerRef}
-      className={`pointer-events-none fixed inset-0 -z-10 print-hidden ${className}`}
+      className={`pointer-events-none fixed inset-0 z-0 print-hidden ${className}`}
     />
   );
 }
