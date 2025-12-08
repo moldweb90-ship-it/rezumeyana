@@ -85,11 +85,26 @@ export function DottedSurface({ className = '' }) {
     scene.add(points);
 
     let count = 0;
-    let animationId;
+    const animationIdRef = { current: null };
+
+    // Store references before animation starts
+    sceneRef.current = {
+      scene,
+      camera,
+      renderer,
+      particles: [points],
+      animationId: null, // Will be updated in animate
+      count,
+    };
 
     // Animation function
     const animate = () => {
-      animationId = requestAnimationFrame(animate);
+      animationIdRef.current = requestAnimationFrame(animate);
+
+      // Update the stored animationId on every frame to keep it current
+      if (sceneRef.current) {
+        sceneRef.current.animationId = animationIdRef.current;
+      }
 
       const positionAttribute = geometry.attributes.position;
       const positions = positionAttribute.array;
@@ -126,23 +141,21 @@ export function DottedSurface({ className = '' }) {
     // Start animation
     animate();
 
-    // Store references
-    sceneRef.current = {
-      scene,
-      camera,
-      renderer,
-      particles: [points],
-      animationId,
-      count,
-    };
-
     // Cleanup function
     return () => {
       window.removeEventListener('resize', handleResize);
 
-      if (sceneRef.current) {
-        cancelAnimationFrame(sceneRef.current.animationId);
+      // Cancel the most recent animation frame using the ref
+      if (animationIdRef.current !== null) {
+        cancelAnimationFrame(animationIdRef.current);
+      }
 
+      // Also cancel from sceneRef if available (backup)
+      if (sceneRef.current?.animationId !== null && sceneRef.current.animationId !== animationIdRef.current) {
+        cancelAnimationFrame(sceneRef.current.animationId);
+      }
+
+      if (sceneRef.current) {
         // Clean up Three.js objects
         sceneRef.current.scene.traverse((object) => {
           if (object instanceof THREE.Points) {
@@ -158,9 +171,13 @@ export function DottedSurface({ className = '' }) {
         sceneRef.current.renderer.dispose();
 
         if (containerRef.current && sceneRef.current.renderer.domElement) {
-          containerRef.current.removeChild(
-            sceneRef.current.renderer.domElement,
-          );
+          try {
+            containerRef.current.removeChild(
+              sceneRef.current.renderer.domElement,
+            );
+          } catch (e) {
+            // Element might already be removed
+          }
         }
       }
     };
@@ -173,4 +190,3 @@ export function DottedSurface({ className = '' }) {
     />
   );
 }
-
