@@ -62,8 +62,8 @@ const DATA = {
       title: 'Опыт работы',
       subtitle: 'Путь трансформации бизнеса и достижения результатов',
       job1: {
-        company: 'Retail Network',
-        role: 'Операционный / Коммерческий директор',
+        company: 'Cruzeiro SRL',
+        role: 'Операционный директор сети',
         period: '2024 — Наст. время',
         location: 'Молдова',
         desc: 'Пришла в компанию с целью кратного роста продаж и систематизации процессов. Выявила проблемы низкой узнаваемости и отсутствия единых стандартов.',
@@ -75,8 +75,8 @@ const DATA = {
         ]
       },
       job2: {
-        company: 'Международная сеть',
-        role: 'Управляющая сетью / Региональный директор',
+        company: 'Blago Group SRL',
+        role: 'Региональный Директор сети',
         period: '2015 — 2024',
         location: 'Киев — Молдова',
         desc: 'Управление сетью из 36 бизнес-единиц. Прямое подчинение собственнику. Полный цикл startup магазинов.',
@@ -155,8 +155,8 @@ const DATA = {
       title: 'Experiență',
       subtitle: 'Parcursul transformării afacerii și rezultatele obținute',
       job1: {
-        company: 'Retail Network',
-        role: 'Director Operațional / Comercial',
+        company: 'Cruzeiro SRL',
+        role: 'Director Operațional al Rețelei',
         period: '2024 — Prezent',
         location: 'Moldova',
         desc: 'Am venit în companie cu scopul de a crește vânzările și a sistematiza procesele. Am identificat probleme de vizibilitate scăzută și lipsa standardelor unice.',
@@ -168,8 +168,8 @@ const DATA = {
         ]
       },
       job2: {
-        company: 'Rețea Internațională',
-        role: 'Manager Rețea / Director Regional',
+        company: 'Blago Group SRL',
+        role: 'Director Regional al Rețelei',
         period: '2015 — 2024',
         location: 'Kiev — Moldova',
         desc: 'Gestionarea unei rețele de 36 unități de business. Subordonare directă proprietarului. Ciclu complet startup magazine.',
@@ -248,8 +248,8 @@ const DATA = {
       title: 'Work Experience',
       subtitle: 'The path of business transformation and achieving results',
       job1: {
-        company: 'Retail Network',
-        role: 'COO / Commercial Director',
+        company: 'Cruzeiro SRL',
+        role: 'Network Operations Director',
         period: '2024 — Present',
         location: 'Moldova',
         desc: 'Joined to drive sales growth and systematize processes. Identified low visibility issues and lack of unified standards.',
@@ -261,8 +261,8 @@ const DATA = {
         ]
       },
       job2: {
-        company: 'International Network',
-        role: 'Network Manager / Regional Director',
+        company: 'Blago Group SRL',
+        role: 'Regional Network Director',
         period: '2015 — 2024',
         location: 'Kyiv — Moldova',
         desc: 'Managing a network of 36 business units. Direct reporting to owner. Full cycle startup of stores.',
