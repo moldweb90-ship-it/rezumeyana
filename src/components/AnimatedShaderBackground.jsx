@@ -11,11 +11,12 @@ export default function AnimatedShaderBackground() {
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const renderer = new THREE.WebGLRenderer({ 
-      antialias: true,
-      alpha: true 
+      antialias: false, // Disable antialiasing for better performance
+      alpha: true,
+      powerPreference: "high-performance"
     });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // Limit pixel ratio
     container.appendChild(renderer.domElement);
 
     const material = new THREE.ShaderMaterial({
@@ -70,9 +71,9 @@ export default function AnimatedShaderBackground() {
 
           float f = 2.0 + fbm(p + vec2(iTime * 5.0, 0.0)) * 0.5;
 
-          for (float i = 0.0; i < 35.0; i++) {
+          for (float i = 0.0; i < 20.0; i++) {
             v = p + cos(i * i + (iTime + p.x * 0.08) * 0.025 + i * vec2(13.0, 11.0)) * 3.5 + vec2(sin(iTime * 3.0 + i) * 0.003, cos(iTime * 3.5 - i) * 0.003);
-            float tailNoise = fbm(v + vec2(iTime * 0.5, i)) * 0.3 * (1.0 - (i / 35.0));
+            float tailNoise = fbm(v + vec2(iTime * 0.5, i)) * 0.3 * (1.0 - (i / 20.0));
             // Amber/gold colors for dark theme
             vec4 auroraColors = vec4(
               0.9 + 0.1 * sin(i * 0.2 + iTime * 0.4),  // R - amber
@@ -81,7 +82,7 @@ export default function AnimatedShaderBackground() {
               0.6  // Opacity
             );
             vec4 currentContribution = auroraColors * exp(sin(i * i + iTime * 0.8)) / length(max(v, vec2(v.x * f * 0.015, v.y * 1.5)));
-            float thinnessFactor = smoothstep(0.0, 1.0, i / 35.0) * 0.6;
+            float thinnessFactor = smoothstep(0.0, 1.0, i / 20.0) * 0.6;
             o += currentContribution * (1.0 + tailNoise * 0.8) * thinnessFactor;
           }
 
@@ -98,9 +99,20 @@ export default function AnimatedShaderBackground() {
     let frameId;
     const animationIdRef = { current: null };
 
+    let lastTime = performance.now();
+    const targetFPS = 30; // Limit to 30 FPS for better performance
+    const frameInterval = 1000 / targetFPS;
+
     const animate = () => {
-      material.uniforms.iTime.value += 0.016;
-      renderer.render(scene, camera);
+      const currentTime = performance.now();
+      const deltaTime = currentTime - lastTime;
+
+      if (deltaTime >= frameInterval) {
+        material.uniforms.iTime.value += deltaTime / 1000; // Use actual delta time
+        renderer.render(scene, camera);
+        lastTime = currentTime - (deltaTime % frameInterval);
+      }
+
       animationIdRef.current = requestAnimationFrame(animate);
     };
     animate();
